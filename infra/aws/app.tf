@@ -265,7 +265,7 @@ resource "aws_scheduler_schedule" "app_export" {
 
   name        = "${local.app_function_name}-${each.key}"
   description = "Mobile app data export after the ${each.key} Databricks run (IST)."
-  state       = "ENABLED"
+  state       = var.schedules_enabled ? "ENABLED" : "DISABLED"
 
   schedule_expression          = each.value
   schedule_expression_timezone = "Asia/Kolkata"

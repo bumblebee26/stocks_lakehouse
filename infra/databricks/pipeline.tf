@@ -146,7 +146,7 @@ resource "databricks_job" "market_close" {
     for_each = var.job_trigger == "file_arrival" ? [1] : []
 
     content {
-      pause_status = "UNPAUSED"
+      pause_status = var.jobs_paused ? "PAUSED" : "UNPAUSED"
 
       file_arrival {
         url                               = "${local.landing_path}/nse/"
@@ -163,7 +163,7 @@ resource "databricks_job" "market_close" {
     content {
       quartz_cron_expression = "0 15 20 ? * MON-FRI"
       timezone_id            = "Asia/Kolkata"
-      pause_status           = "UNPAUSED"
+      pause_status           = var.jobs_paused ? "PAUSED" : "UNPAUSED"
     }
   }
 
@@ -218,7 +218,7 @@ resource "databricks_job" "market_weekend" {
   schedule {
     quartz_cron_expression = "0 0 8 ? * SAT"
     timezone_id            = "Asia/Kolkata"
-    pause_status           = "UNPAUSED"
+    pause_status           = var.jobs_paused ? "PAUSED" : "UNPAUSED"
   }
 
   email_notifications {
@@ -259,7 +259,7 @@ resource "databricks_job" "market_morning" {
   schedule {
     quartz_cron_expression = "0 15 11 ? * TUE-SAT"
     timezone_id            = "Asia/Kolkata"
-    pause_status           = "UNPAUSED"
+    pause_status           = var.jobs_paused ? "PAUSED" : "UNPAUSED"
   }
 
   email_notifications {
@@ -302,7 +302,7 @@ resource "databricks_job" "market_preopen" {
     for_each = var.job_trigger == "file_arrival" ? [1] : []
 
     content {
-      pause_status = "UNPAUSED"
+      pause_status = var.jobs_paused ? "PAUSED" : "UNPAUSED"
 
       file_arrival {
         url                               = "${local.landing_path}/premarket/"
@@ -319,7 +319,7 @@ resource "databricks_job" "market_preopen" {
     content {
       quartz_cron_expression = "0 35 8 ? * MON-FRI"
       timezone_id            = "Asia/Kolkata"
-      pause_status           = "UNPAUSED"
+      pause_status           = var.jobs_paused ? "PAUSED" : "UNPAUSED"
     }
   }
 
@@ -362,7 +362,7 @@ resource "databricks_job" "trading" {
     for_each = var.job_trigger == "file_arrival" ? [1] : []
 
     content {
-      pause_status = "UNPAUSED"
+      pause_status = var.jobs_paused ? "PAUSED" : "UNPAUSED"
 
       file_arrival {
         url                               = "${local.landing_path}/trades/"
@@ -379,7 +379,7 @@ resource "databricks_job" "trading" {
     content {
       quartz_cron_expression = "0 55 15,23 ? * MON-FRI"
       timezone_id            = "Asia/Kolkata"
-      pause_status           = "UNPAUSED"
+      pause_status           = var.jobs_paused ? "PAUSED" : "UNPAUSED"
     }
   }
 
