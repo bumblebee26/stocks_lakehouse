@@ -97,7 +97,6 @@ resource "aws_lambda_function" "fetcher" {
       DATABRICKS_TOKEN_PARAM = local.databricks_token_param
       LANDING_VOLUME_PATH    = var.databricks_volume_path
       NEWS_VOLUME_PATH       = var.databricks_news_volume_path
-      BSE_NEWS_ENABLED       = var.bse_news_enabled ? "true" : "false"
     }
   }
 
