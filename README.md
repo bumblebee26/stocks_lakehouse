@@ -1,5 +1,12 @@
 # stocks-lakehouse
 
+> **Archived on 1 Dec 2026.** Every schedule is paused and the cloud resources are being deleted; this repository is
+> kept read-only as a record. See [docs/SHUTDOWN.md](docs/SHUTDOWN.md) for the final state, what the experiment
+> found and how to restart, and [docs/REBUILD_SPEC.md](docs/REBUILD_SPEC.md) to rebuild the platform as one
+> repository on Upstox data.
+> The final Stocks Platform Field Guide is in [docs/FIELD_GUIDE.html](docs/FIELD_GUIDE.html) (download and open it in a
+> browser).
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/bumblebee26/stocks_lakehouse)](https://m8ven.ai/mcp/bumblebee26/stocks_lakehouse?s=readme)
 📝 Project write-up on LinkedIn: <https://lnkd.in/p/deDTKYeT>
 
@@ -52,7 +59,7 @@ market breadth, unusual volume, Indian ADR premium vs USD/INR, and a global mark
 | ~08:35 Mon–Fri | Databricks job `stocks-market-preopen` (when the 08:30 pre-open snapshot lands): market pipeline, then the dashboard summaries, so Global markets is current by about 09:00 |
 | 11:15 Tue–Sat | Databricks job `stocks-market-morning`: market pipeline (the overnight US prices and FRED), then the dashboard summaries |
 | 08:00 Sat | Databricks job `stocks-market-weekend`: market and research (fundamentals, Nifty 200 list) |
-| every minute 09:00–15:59, every 30 min otherwise (08:00–19:30) Mon–Fri | Company news: NSE (announcements, results, board meetings, corporate actions) every run; Business Standard markets, RBI and SEBI press releases at most every 4–5 minutes; BSE announcements built but off (`bse_news_enabled`) |
+| every minute 09:00–15:59, every 30 min otherwise (08:00–19:30) Mon–Fri | Company news: NSE (announcements, results, board meetings, corporate actions) every run; Business Standard markets, RBI and SEBI press releases at most every 4–5 minutes; |
 | 08:30 Mon–Fri | Pre-market brief and the technical scanner to Telegram (India first; US figures live from Yahoo). First the brief saves a pre-open snapshot of 21 world markets from Yahoo to `landing/premarket/` |
 | 15:45 Mon–Fri | paper-trader pushes the day's trade journal to `landing/trades/` and a portfolio snapshot to `landing/portfolio/` |
 | 19:30 Mon–Fri | NSE: today's equities bhavcopy, delivery file and index file (every NSE index, India VIX included) |
