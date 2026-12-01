@@ -4,7 +4,7 @@
 > is in [paper-trader](https://github.com/bumblebee26/paper-trader/blob/main/docs/SYSTEM_PLAN.md) and
 > [stocks_lakehouse](https://github.com/bumblebee26/stocks_lakehouse/blob/main/docs/SYSTEM_PLAN.md); change
 > both together. For how the running system fits together, see [PLATFORM.md](PLATFORM.md).
-> As of 24 Nov 2026. Each section says what is **built** and what is still **planned**.
+> As of 24 Nov 2026; paused and archived on 1 Dec 2026 (see [SHUTDOWN.md](SHUTDOWN.md)). Each section says what is **built** and what is still **planned**.
 
 Everything is dummy money. Nothing here is investment advice; it is a system for learning how these
 strategies behave.
@@ -76,7 +76,7 @@ more. From 11 Nov the loss limits are set in "R" (one trade's risk, which follow
 
 | Part | What it does |
 |---|---|
-| Company news | NSE announcements, results, board meetings and corporate actions into the lakehouse every minute in market hours (every 30 min otherwise); from 17 Nov also Business Standard markets headlines (every 4 min; only headlines naming a tradable company reach the trader) and RBI and SEBI press releases (every 5 min; market-wide context, never a stock signal). BSE announcements are built but off (no verified public feed). Every proposal lists the company's filings with links and flags regulatory, rating, pledge filings and board meetings within 2 days |
+| Company news | NSE announcements, results, board meetings and corporate actions into the lakehouse every minute in market hours (every 30 min otherwise); from 17 Nov also Business Standard markets headlines (every 4 min; only headlines naming a tradable company reach the trader) and RBI and SEBI press releases (every 5 min; market-wide context, never a stock signal). Every proposal lists the company's filings with links and flags regulatory, rating, pledge filings and board meetings within 2 days |
 | Morning plan, India first (from 17 Nov) | Risk per trade from India VIX (1%; 0.75% at 20+; 0.5% at 30+; from 20 Nov read from NSE's own index file first, Yahoo only as the backup, and 0.75% when neither has the last session); bias from the Nifty 50's trend; the US (S&P 500, Nasdaq, Brent, USD/INR, live from Yahoo) only as support, plus a "global shock" line at a 2%+ S&P move; the five ADRs as evidence for those stocks only. **Freshness rule:** each source must have the session it should (from the market's own calendar); one that doesn't is left out and named, never replaced by an older day; holidays are stated. Massive's US history now lands at 11:00 IST, after its free plan releases the day |
 | Market mood | Each proposal says trending up, trending down, jumpy or choppy (Nifty since the open and India VIX) |
 | Shadow rule variants | Each proposal records which alternative rules would have blocked it (Nifty against the trade by 0.3%, against the mood, after 14:00; from 21 Nov also no SELL while the Nifty 50 is in an uptrend), for the 23 Nov review |

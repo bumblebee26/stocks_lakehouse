@@ -5,6 +5,8 @@
 > [paper-trader](https://github.com/bumblebee26/paper-trader/blob/main/docs/PLATFORM.md); change both together
 > (only the diagram path differs). As of 19 Nov 2026.
 
+> **Archived 1 Dec 2026:** every schedule is paused; see [SHUTDOWN.md](SHUTDOWN.md).
+
 ## Overview
 
 Two repositories form one platform: **stocks_lakehouse** collects and analyses India and US market data, and
