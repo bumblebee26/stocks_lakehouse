@@ -114,3 +114,9 @@ variable "ledger_start" {
     error_message = "ledger_start must be a date like 2026-11-18."
   }
 }
+
+variable "jobs_paused" {
+  description = "Pause every job's schedule and file-arrival trigger (1 Dec 2026: the project is being wound down)."
+  type        = bool
+  default     = true
+}
