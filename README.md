@@ -4,6 +4,8 @@
 > kept read-only as a record. See [docs/SHUTDOWN.md](docs/SHUTDOWN.md) for the final state, what the experiment
 > found and how to restart, and [docs/REBUILD_SPEC.md](docs/REBUILD_SPEC.md) to rebuild the platform as one
 > repository on Upstox data.
+> The final Stocks Platform Field Guide is in [docs/FIELD_GUIDE.html](docs/FIELD_GUIDE.html) (download and open it in a
+> browser).
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/bumblebee26/stocks_lakehouse)](https://m8ven.ai/mcp/bumblebee26/stocks_lakehouse?s=readme)
 📝 Project write-up on LinkedIn: <https://lnkd.in/p/deDTKYeT>
