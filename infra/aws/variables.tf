@@ -71,12 +71,6 @@ variable "databricks_news_volume_path" {
   default     = "/Volumes/stocks/bronze/news"
 }
 
-variable "bse_news_enabled" {
-  description = "Also read BSE corporate announcements (the JSON behind bseindia.com; no public feed). Off until BSE's terms are checked."
-  type        = bool
-  default     = false
-}
-
 variable "news_enabled" {
   description = "Fetch NSE company news every 30 minutes, 08:00-19:30 IST Mon-Fri."
   type        = bool
